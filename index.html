@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#047857">
+  <meta name="description" content="د قرآن کریم، تفسیر، حدیثونو او ورځنیو دعاوو لپاره ساده اسلامي اپلېکېشن">
+  <title>نور — د قرآن او دعاوو ملګری</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☪%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">منځپانګې ته لاړ شئ</a>
+  <header class="topbar">
+    <a class="brand" href="#quran" aria-label="نور، کورپاڼه">
+      <span class="brand-mark" aria-hidden="true">۞</span>
+      <span><strong>نور</strong><small>د زړه سکون</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-button" id="font-smaller" type="button" aria-label="لیک کوچنی کړئ">A−</button>
+      <button class="icon-button" id="font-larger" type="button" aria-label="لیک لوی کړئ">A+</button>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="تیاره بڼه">☾</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="welcome-card" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow">السلام علیکم ورحمة الله</p>
+        <h1 id="welcome-title">د قرآن په رڼا کې</h1>
+        <p>تلاوت، زده کړه او ورځنۍ دعاوې — هر وخت له تاسو سره.</p>
+      </div>
+      <span class="welcome-ornament" aria-hidden="true">﷽</span>
+    </section>
+
+    <section class="view-panel active" id="view-quran" data-view="quran" aria-labelledby="quran-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">تلاوت او ژباړه</p><h2 id="quran-heading">قرآن کریم</h2></div>
+      </div>
+      <div class="control-row">
+        <label class="field-label" for="surah-select">سورت وټاکئ</label>
+        <select id="surah-select" aria-label="سورت وټاکئ"><option value="">سورتونه پورته کېږي…</option></select>
+      </div>
+      <div class="control-row">
+        <label class="field-label" for="qari-select">قاري</label>
+        <select id="qari-select" aria-label="قاري وټاکئ">
+          <option value="ar.alafasy">مشاري العفاسي</option>
+          <option value="ar.abdulbasitmurattal">عبدالباسط عبدالصمد</option>
+          <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
+          <option value="ar.husary">محمود خليل الحصري</option>
+        </select>
+      </div>
+      <button id="bookmark-filter" class="secondary-button bookmark-filter" type="button" aria-pressed="false">★ نښې لیدل</button>
+      <div id="quran-status" class="status-message" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span> د قرآن معلومات ښکته کېږي…
+      </div>
+      <div id="surah-info" class="surah-info" hidden></div>
+      <div id="ayah-list" class="ayah-list" aria-live="polite"></div>
+      <audio id="quran-audio" controls preload="none" class="audio-player" aria-label="د قرآن تلاوت غږ"></audio>
+    </section>
+
+    <section class="view-panel" id="view-tafsir" data-view="tafsir" aria-labelledby="tafsir-heading" hidden>
+      <div class="section-heading"><div><p class="eyebrow">د آیت تشریح</p><h2 id="tafsir-heading">تفسیر</h2></div></div>
+      <p class="helper-text">د قرآن له برخې څخه یو آیت وټاکئ؛ تفسیر به دلته ښکاره شي.</p>
+      <div id="tafsir-status" class="status-message" role="status" aria-live="polite">د تفسیر لپاره آیت وټاکئ.</div>
+      <article id="tafsir-content" class="content-card" hidden></article>
+    </section>
+
+    <section class="view-panel" id="view-hadith" data-view="hadith" aria-labelledby="hadith-heading" hidden>
+      <div class="section-heading"><div><p class="eyebrow">له نبوي لارښوونو</p><h2 id="hadith-heading">حدیثونه</h2></div></div>
+      <label class="sr-only" for="hadith-search">حدیث ولټوئ</label>
+      <input id="hadith-search" class="search-input" type="search" placeholder="حدیث یا موضوع ولټوئ…" autocomplete="off">
+      <div id="hadith-categories" class="category-list" aria-label="د حدیثونو کټګورۍ"></div>
+      <div id="hadith-list" class="stack-list"></div>
+    </section>
+
+    <section class="view-panel" id="view-duas" data-view="duas" aria-labelledby="duas-heading" hidden>
+      <div class="section-heading"><div><p class="eyebrow">د ورځې په هر وخت</p><h2 id="duas-heading">ورځنۍ دعاوې</h2></div></div>
+      <label class="sr-only" for="dua-search">دعا ولټوئ</label>
+      <input id="dua-search" class="search-input" type="search" placeholder="دعا یا موضوع ولټوئ…" autocomplete="off">
+      <div id="dua-categories" class="category-list" aria-label="د دعاوو کټګورۍ"></div>
+      <div id="dua-list" class="stack-list"></div>
+    </section>
+
+    <section class="view-panel" id="view-practice" data-view="practice" aria-labelledby="practice-heading" hidden>
+      <div class="section-heading"><div><p class="eyebrow">د لوست تمرین</p><h2 id="practice-heading">د تلاوت تمرین</h2></div></div>
+      <p class="helper-text">له قرآن برخې څخه آیت وټاکئ، بیا مایکروفون فعال کړئ. د براوزر د وینا پېژندنه یوازې نږدې متن پرتله کوي؛ دا د تجوید ارزونه یا د استاد بدیل نه دی.</p>
+      <div id="practice-target" class="practice-target">د تمرین لپاره یو آیت وټاکئ.</div>
+      <div class="practice-actions">
+        <button id="practice-start" class="primary-button" type="button">🎙️ تمرین پیل کړئ</button>
+        <button id="practice-stop" class="secondary-button" type="button" disabled>درول</button>
+      </div>
+      <p id="practice-status" class="status-message" role="status" aria-live="polite">غږیزه پېژندنه د ځینو براوزرونو او ژبو ملاتړ ته اړتیا لري.</p>
+      <div class="score-row"><span>د متن نږدېوالی</span><strong id="practice-score">—</strong></div>
+      <div id="practice-words" class="practice-words" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="اصلي برخې">
+    <button class="nav-item active" type="button" data-tab="quran" aria-current="page"><span aria-hidden="true">۞</span><small>قرآن</small></button>
+    <button class="nav-item" type="button" data-tab="tafsir"><span aria-hidden="true">📖</span><small>تفسیر</small></button>
+    <button class="nav-item" type="button" data-tab="hadith"><span aria-hidden="true">☼</span><small>حدیث</small></button>
+    <button class="nav-item" type="button" data-tab="duas"><span aria-hidden="true">🤲</span><small>دعاوې</small></button>
+    <button class="nav-item" type="button" data-tab="practice"><span aria-hidden="true">🎙</span><small>تمرین</small></button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./js/app.js" defer></script>
+  <script src="./js/quran.js" defer></script>
+  <script src="./js/hadith-duas.js" defer></script>
+  <script src="./js/recitation-check.js" defer></script>
+</body>
+</html>
