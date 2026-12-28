@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "نور — د قرآن او دعاوو ملګری",
-  "short_name": "نور",
-  "description": "د قرآن کریم، پښتو ژباړې، تفسیر، حدیثونو او دعاوو اسلامي اپلېکېشن",
+  "name": "نور القرآن | Noor Al-Quran",
+  "short_name": "نور القرآن",
+  "description": "نور القرآن | Noor Al-Quran — د قرآن کریم او پښتو اسلامي سرچینو ملګری",
   "lang": "ps",
   "dir": "rtl",
   "start_url": "./",
@@ -13,7 +13,7 @@
   "theme_color": "#047857",
   "categories": ["education", "lifestyle"],
   "icons": [
-    { "src": "./icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "./icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

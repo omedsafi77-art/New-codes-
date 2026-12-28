@@ -4,22 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#047857">
-  <meta name="description" content="د قرآن کریم، تفسیر، حدیثونو او ورځنیو دعاوو لپاره ساده اسلامي اپلېکېشن">
-  <title>نور — د قرآن او دعاوو ملګری</title>
+  <meta name="description" content="نور القرآن | Noor Al-Quran — د قرآن کریم او پښتو اسلامي سرچینو ملګری">
+  <title>نور القرآن | Noor Al-Quran</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☪%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">منځپانګې ته لاړ شئ</a>
   <header class="topbar">
-    <a class="brand" href="#quran" aria-label="نور، کورپاڼه">
+    <a class="brand" href="#quran" aria-label="نور القرآن، کورپاڼه">
       <span class="brand-mark" aria-hidden="true">۞</span>
-      <span><strong>نور</strong><small>د زړه سکون</small></span>
+      <span><strong>نور القرآن</strong><small>Noor Al-Quran</small></span>
     </a>
     <div class="top-actions">
       <button class="icon-button" id="font-smaller" type="button" aria-label="لیک کوچنی کړئ">A−</button>
@@ -32,7 +34,7 @@
     <section class="welcome-card" aria-labelledby="welcome-title">
       <div>
         <p class="eyebrow">السلام علیکم ورحمة الله</p>
-        <h1 id="welcome-title">د قرآن په رڼا کې</h1>
+        <h1 id="welcome-title">نور القرآن</h1>
         <p>تلاوت، زده کړه او ورځنۍ دعاوې — هر وخت له تاسو سره.</p>
       </div>
       <span class="welcome-ornament" aria-hidden="true">﷽</span>
@@ -55,6 +57,38 @@
           <option value="ar.husary">محمود خليل الحصري</option>
         </select>
       </div>
+      <label class="toggle-row" for="word-mode">
+        <span><strong>ټکی په ټکی ژباړه</strong><small>د هرې کلمې Pashto معنا</small></span>
+        <input id="word-mode" type="checkbox" role="switch" aria-label="ټکی په ټکی ژباړه فعاله کړئ">
+      </label>
+      <label class="toggle-row" for="tajweed-mode">
+        <span><strong>رنګین تجوید</strong><small>د تجوید نښې پر عربي متن ښکاره کړئ</small></span>
+        <input id="tajweed-mode" type="checkbox" role="switch" aria-label="د تجوید رنګونه فعاله کړئ">
+      </label>
+      <details class="tajweed-legend">
+        <summary>د تجوید رنګونو لارښود (Tajweed Color Legend)</summary>
+        <div class="legend-items">
+          <span><i class="legend-dot ghunnah-color"></i> غنّه</span>
+          <span><i class="legend-dot qalqalah-color"></i> قلقلـه</span>
+          <span><i class="legend-dot madd-color"></i> مد</span>
+          <span><i class="legend-dot ikhfa-color"></i> اخفاء</span>
+          <span><i class="legend-dot idgham-color"></i> ادغام</span>
+          <span><i class="legend-dot silent-color"></i> ساکت/وصل نښان</span>
+        </div>
+      </details>
+      <div class="offline-tools">
+        <button id="offline-manager-toggle" class="secondary-button" type="button" aria-expanded="false" aria-controls="offline-manager">آفلاین ډاونلوډ</button>
+        <span id="offline-summary" class="offline-summary">آفلاین معلومات کتل کېږي…</span>
+      </div>
+      <section id="offline-manager" class="offline-manager" hidden aria-labelledby="offline-heading">
+        <div class="offline-manager-heading">
+          <div><h3 id="offline-heading">د آفلاین ډاونلوډ مدیر</h3><p>سورتونه، پښتو ژباړه، کلمه په کلمه معنا او موجود تفسیر په وسیله کې خوندي کړئ.</p></div>
+          <button id="offline-download" class="primary-button" type="button">ټول ښکته کړئ</button>
+        </div>
+        <progress id="offline-progress" max="100" value="0" aria-label="د ډاونلوډ پرمختګ" hidden></progress>
+        <p id="offline-status" class="status-message" role="status" aria-live="polite">ډاونلوډ شوی مواد له انټرنېټ پرته لوستل کېدای شي.</p>
+        <button id="offline-cancel" class="secondary-button" type="button" hidden>ډاونلوډ لغوه کړئ</button>
+      </section>
       <button id="bookmark-filter" class="secondary-button bookmark-filter" type="button" aria-pressed="false">★ نښې لیدل</button>
       <div id="quran-status" class="status-message" role="status" aria-live="polite">
         <span class="spinner" aria-hidden="true"></span> د قرآن معلومات ښکته کېږي…
@@ -72,7 +106,7 @@
     </section>
 
     <section class="view-panel" id="view-hadith" data-view="hadith" aria-labelledby="hadith-heading" hidden>
-      <div class="section-heading"><div><p class="eyebrow">له نبوي لارښوونو</p><h2 id="hadith-heading">حدیثونه</h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow">حدیثونه او د سلفو آثار</p><h2 id="hadith-heading">حدیث او آثار</h2></div></div>
       <label class="sr-only" for="hadith-search">حدیث ولټوئ</label>
       <input id="hadith-search" class="search-input" type="search" placeholder="حدیث یا موضوع ولټوئ…" autocomplete="off">
       <div id="hadith-categories" class="category-list" aria-label="د حدیثونو کټګورۍ"></div>
@@ -89,15 +123,54 @@
 
     <section class="view-panel" id="view-practice" data-view="practice" aria-labelledby="practice-heading" hidden>
       <div class="section-heading"><div><p class="eyebrow">د لوست تمرین</p><h2 id="practice-heading">د تلاوت تمرین</h2></div></div>
-      <p class="helper-text">له قرآن برخې څخه آیت وټاکئ، بیا مایکروفون فعال کړئ. د براوزر د وینا پېژندنه یوازې نږدې متن پرتله کوي؛ دا د تجوید ارزونه یا د استاد بدیل نه دی.</p>
+      <p class="helper-text">له قرآن برخې څخه آیت وټاکئ او قدم په قدم اصلاح پیل کړئ. پرمختګ یوازې هغه وخت کېږي چې د براوزر وینا پېژندنه اوسنۍ کلمه وپېژني. دا د غږ علمي شننه نه کوي، د حرکاتو یا مخارجو قطعي تصدیق نه شي کولای، او د استاد بدیل نه دی.</p>
       <div id="practice-target" class="practice-target">د تمرین لپاره یو آیت وټاکئ.</div>
       <div class="practice-actions">
-        <button id="practice-start" class="primary-button" type="button">🎙️ تمرین پیل کړئ</button>
+        <button id="practice-start" class="primary-button" type="button">🎙️ قدم په قدم اصلاح پیل کړئ</button>
         <button id="practice-stop" class="secondary-button" type="button" disabled>درول</button>
+        <button id="practice-next" class="secondary-button" type="button" disabled>بل آیت</button>
       </div>
       <p id="practice-status" class="status-message" role="status" aria-live="polite">غږیزه پېژندنه د ځینو براوزرونو او ژبو ملاتړ ته اړتیا لري.</p>
       <div class="score-row"><span>د متن نږدېوالی</span><strong id="practice-score">—</strong></div>
       <div id="practice-words" class="practice-words" aria-live="polite"></div>
+      <p id="practice-feedback" class="practice-feedback" aria-live="polite"></p>
+    </section>
+
+    <section class="view-panel" id="view-tajweed" data-view="tajweed" aria-labelledby="tajweed-heading" hidden>
+      <div class="section-heading"><div><p class="eyebrow">له مخارجو تر ښکلو تورو</p><h2 id="tajweed-heading">د تجوید زده کړه</h2></div></div>
+      <p class="helper-text">دا لنډ لارښود د زده کړې لپاره دی؛ د تلاوت د سمون لپاره له باوري استاد سره مشق وکړئ. د بېلګو غږ د براوزر د عربي وینا له لارې دی، د قاري ثبت شوی غږ نه دی.</p>
+      <div id="tajweed-lessons" class="lesson-list">
+        <article class="lesson-card">
+          <h3>مخارج الحروف — د تورو د ادا ځایونه</h3>
+          <p>د تورو غږ له پنځو عمومي ځایونو راووځي: تشه‌خوله، ستونی، ژبه، شونډې او د پزې غُنّه. د ستوني توري: ء ه ع ح غ خ؛ د شونډو بېلګې: ف ب م و.</p>
+          <div class="lesson-example"><span lang="ar">قُلْ هُوَ اللَّهُ أَحَدٌ</span><button type="button" class="small-button" data-speak="قُلْ هُوَ اللَّهُ أَحَدٌ">▶ بېلګه واورئ</button></div>
+        </article>
+        <article class="lesson-card">
+          <h3>نون ساکن او تنوین</h3>
+          <p><strong>اظهار:</strong> له ء ه ع ح غ خ مخکې؛ <strong>ادغام:</strong> په يرملون کې (له ينمو سره غُنّه، له ل ر پرته له غُنّه)؛ <strong>اقلاب:</strong> له ب مخکې؛ <strong>اخفاء:</strong> له پاتې پنځلسو تورو مخکې.</p>
+          <div class="lesson-example"><span lang="ar">مِنْ هَادٍ · مَن يَعْمَلْ · مِن بَعْدِ · مِن قَبْلِ</span><button type="button" class="small-button" data-speak="مِنْ هَادٍ، مَن يَعْمَلْ، مِن بَعْدِ، مِن قَبْلِ">▶ بېلګه واورئ</button></div>
+        </article>
+        <article class="lesson-card">
+          <h3>میم ساکن</h3>
+          <p>له ب مخکې اخفاء شفوي؛ له م مخکې ادغام شفوي له غُنّه سره؛ له نورو تورو مخکې اظهار شفوي.</p>
+          <div class="lesson-example"><span lang="ar">تَرْمِيهِم بِحِجَارَةٍ · لَهُم مَّا</span><button type="button" class="small-button" data-speak="تَرْمِيهِم بِحِجَارَةٍ، لَهُم مَّا">▶ بېلګه واورئ</button></div>
+        </article>
+        <article class="lesson-card">
+          <h3>قلقله</h3>
+          <p>د قطب جد توري چې ساکن وي، په روښانه ټوپ/رېږد ادا کېږي؛ د وقف پر وروستي توري یې غږ پیاوړی کېږي. توری ته حرکت مه ورزیاتوئ.</p>
+          <div class="lesson-example"><span lang="ar">قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ</span><button type="button" class="small-button" data-speak="قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ">▶ بېلګه واورئ</button></div>
+        </article>
+        <article class="lesson-card">
+          <h3>مد — د غږ اوږدول</h3>
+          <p>مد اصلي دوه حرکته دی. په حفص روایت کې مد متصل او منفصل عموماً څلور یا پنځه حرکته، او مد لازم شپږ حرکته لوستل کېږي؛ د استاد له ټاکلي طریقې سره یو شان اوسئ.</p>
+          <div class="lesson-example"><span lang="ar">قَالُوا · جَاءَ · يَا أَيُّهَا · الضَّالِّينَ</span><button type="button" class="small-button" data-speak="قَالُوا، جَاءَ، يَا أَيُّهَا، الضَّالِّينَ">▶ بېلګه واورئ</button></div>
+        </article>
+        <article class="lesson-card">
+          <h3>تفخیم او ترقیق</h3>
+          <p>د خص ضغط قظ توري د استعلاء له امله په غټ/دروند غږ ادا کېږي. د س او ت په څېر توري سپک لوستل کېږي؛ ر او د الله په لفظ کې لام د قاعدې له مخې غټ یا سپک کېږي.</p>
+          <div class="lesson-example"><span lang="ar">صِرَاطَ الَّذِينَ · سَبِيلَ اللَّهِ · طَيِّبَاتٍ</span><button type="button" class="small-button" data-speak="صِرَاطَ الَّذِينَ، سَبِيلَ اللَّهِ، طَيِّبَاتٍ">▶ بېلګه واورئ</button></div>
+        </article>
+      </div>
     </section>
   </main>
 
@@ -107,11 +180,14 @@
     <button class="nav-item" type="button" data-tab="hadith"><span aria-hidden="true">☼</span><small>حدیث</small></button>
     <button class="nav-item" type="button" data-tab="duas"><span aria-hidden="true">🤲</span><small>دعاوې</small></button>
     <button class="nav-item" type="button" data-tab="practice"><span aria-hidden="true">🎙</span><small>تمرین</small></button>
+    <button class="nav-item" type="button" data-tab="tajweed"><span aria-hidden="true">◉</span><small>تجوید</small></button>
   </nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./js/app.js" defer></script>
+  <script src="./js/offline-store.js" defer></script>
   <script src="./js/quran.js" defer></script>
   <script src="./js/hadith-duas.js" defer></script>
   <script src="./js/recitation-check.js" defer></script>
+  <script src="./js/tajweed-guide.js" defer></script>
 </body>
 </html>

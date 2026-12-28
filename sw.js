@@ -1,20 +1,26 @@
 "use strict";
 
-const CACHE_NAME = "noor-app-v1";
+const CACHE_NAME = "noor-app-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
+  "./js/offline-store.js",
   "./js/quran.js",
   "./js/hadith-duas.js",
   "./js/recitation-check.js",
+  "./js/tajweed-guide.js",
   "./data/islamic-data.json",
   "./manifest.json",
-  "./icons/icon-192.svg",
-  "./icons/icon-512.svg"
+  "./assets/icon-192.png",
+  "./assets/icon-512.png"
 ];
-const QURAN_API_PREFIX = "https://api.alquran.cloud/v1/";
+const API_ORIGINS = new Set([
+  "https://api.alquran.cloud",
+  "https://api.quran.com",
+  "https://quranenc.com"
+]);
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -59,12 +65,18 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (url.href.startsWith(QURAN_API_PREFIX)) {
+  if (API_ORIGINS.has(url.origin)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
         const response = await fetch(request);
-        if (response.ok) await cache.put(request, response.clone());
+        if (response.ok) {
+          try {
+            await cache.put(request, response.clone());
+          } catch (error) {
+            console.warn("API response could not be cached:", error);
+          }
+        }
         return response;
       } catch (error) {
         const cached = await cache.match(request);
